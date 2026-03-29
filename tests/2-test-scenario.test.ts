@@ -13,5 +13,5 @@ test('Drag and Drop Sliders should set Default value 15 slider to 95', async ({ 
     await slider.fill('95');
 
     await expect(page.locator('#rangeSuccess')).toHaveText('95');
-    await page.screenshot({ path: testInfo.outputPath('2-test-scenario-final.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('2-test-scenario-final.png') });
 });

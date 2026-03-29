@@ -1,12 +1,14 @@
 import { defineConfig } from '@playwright/test';
 
-const firstDefined = (...values: Array<string | undefined>) => values.find((value) => Boolean(value));
+const firstDefined = (...values: Array<string | undefined>) =>
+  values.find((value) => Boolean(value));
 
 const username = firstDefined(
   process.env.LT_USERNAME,
   process.env.LAMBDATEST_USERNAME,
   process.env.TESTMU_USERNAME,
 );
+
 const accessKey = firstDefined(
   process.env.LT_ACCESS_KEY,
   process.env.LT_ACCESSKEY,
@@ -27,22 +29,31 @@ if (!username || !accessKey) {
   );
 }
 
-const buildName = process.env.TESTMU_BUILD_NAME || `Playwright101 Build ${new Date().toISOString()}`;
-const projectName = process.env.TESTMU_PROJECT_NAME || 'playwright101';
+const buildName =
+  process.env.TESTMU_BUILD_NAME ||
+  `Playwright101 Build ${new Date().toISOString()}`;
+
+const projectName =
+  process.env.TESTMU_PROJECT_NAME || 'playwright101';
 
 const wsEndpoint = (capabilities: Record<string, unknown>) =>
-  `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`;
+  `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(
+    JSON.stringify(capabilities)
+  )}`;
 
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   workers: 2,
   reporter: 'line',
+
   use: {
     trace: 'on',
     screenshot: 'on',
+    // Keep Playwright video off on cloud workers; TestMu capability video is enabled below.
     video: 'off',
   },
+
   projects: [
     {
       name: 'win10-chromium',
@@ -57,11 +68,13 @@ export default defineConfig({
               name: 'Windows 10 Chromium Parallel Run',
               project: projectName,
               user: username,
-              accessKey,
-              network: true,
-              video: true,
-              screenshot: true,
-              console: true,
+              accessKey: accessKey,
+
+              // ✅ Required capabilities
+              network: true,   // 🌐 Network logs
+              video: true,     // 🎥 Video recording
+              console: true,   // 🖥 Console logs
+              visual: true,
             },
           }),
         },
@@ -80,11 +93,13 @@ export default defineConfig({
               name: 'macOS Catalina Firefox Parallel Run',
               project: projectName,
               user: username,
-              accessKey,
+              accessKey: accessKey,
+
+              // Required capabilities
               network: true,
               video: true,
-              screenshot: true,
               console: true,
+              visual: true,
             },
           }),
         },

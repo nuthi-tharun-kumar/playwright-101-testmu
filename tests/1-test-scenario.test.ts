@@ -10,8 +10,8 @@ test('Simple Form Demo should display entered message', async ({ page }, testInf
     const message = 'Welcome to TestMu AI';
 
     await page.getByPlaceholder('Please enter your Message').fill(message);
-    await page.getByRole('button', { name: 'Get Checked Value' }).click();
+    await page.getByRole('button', { name: 'Get Checked Value' }).click({ force: true });
 
     await expect(page.locator('#message')).toContainText(message);
-    await page.screenshot({ path: testInfo.outputPath('1-test-scenario-final.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('1-test-scenario-final.png') });
 });

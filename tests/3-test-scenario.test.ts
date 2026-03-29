@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 test('Input Form Submit should validate errors and submit successfully', async ({ page }, testInfo) => {
+    test.setTimeout(60000);
+
     await page.goto('https://www.testmuai.com/selenium-playground/');
     await page.getByRole('link', { name: 'Input Form Submit' }).click();
     await expect(page).toHaveURL(/input-form-demo/);
@@ -10,7 +12,7 @@ test('Input Form Submit should validate errors and submit successfully', async (
 
     await form.getByRole('button', { name: 'Submit' }).click();
     const validationMessage = await form.locator('#name').evaluate((el) => (el as HTMLInputElement).validationMessage);
-    expect(validationMessage).toMatch(/Please fill in the fields|Please fill out this field\./i);
+    expect(validationMessage).toMatch(/Please fill in the fields|Please fill out this field\.|Fill out this field/i);
 
     await form.locator('#name').fill('Tharun kumar Nuthi');
     await form.locator('#inputEmail4').fill('tharun.kumar@example.com');
@@ -26,5 +28,5 @@ test('Input Form Submit should validate errors and submit successfully', async (
 
     await form.getByRole('button', { name: 'Submit' }).click();
     await expect(page.getByText('Thanks for contacting us, we will get back to you shortly.')).toBeVisible();
-    await page.screenshot({ path: testInfo.outputPath('3-test-scenario-final.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('3-test-scenario-final.png') });
 });

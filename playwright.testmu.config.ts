@@ -50,7 +50,6 @@ export default defineConfig({
   use: {
     trace: 'on',
     screenshot: 'on',
-    // Keep Playwright video off on cloud workers; TestMu capability video is enabled below.
     video: 'off',
   },
 
@@ -70,10 +69,9 @@ export default defineConfig({
               user: username,
               accessKey: accessKey,
 
-              // ✅ Required capabilities
-              network: true,   // 🌐 Network logs
-              video: true,     // 🎥 Video recording
-              console: true,   // 🖥 Console logs
+              network: true,  
+              video: true,  
+              console: true,  
               visual: true,
             },
           }),
@@ -95,7 +93,6 @@ export default defineConfig({
               user: username,
               accessKey: accessKey,
 
-              // Required capabilities
               network: true,
               video: true,
               console: true,
